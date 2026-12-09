@@ -1,0 +1,677 @@
+{
+"10329": {
+"dps": null,
+"ilvl": 37,
+"two_hand": false
+},
+"10331": {
+"dps": null,
+"ilvl": 38,
+"two_hand": false
+},
+"10402": {
+"dps": null,
+"ilvl": 20,
+"two_hand": false
+},
+"11289": {
+"dps": 25.38,
+"ilvl": 31,
+"two_hand": false
+},
+"1155": {
+"dps": 17.68,
+"ilvl": 29,
+"two_hand": true
+},
+"1156": {
+"dps": null,
+"ilvl": 22,
+"two_hand": false
+},
+"11965": {
+"dps": null,
+"ilvl": 20,
+"two_hand": false
+},
+"12020": {
+"dps": null,
+"ilvl": 36,
+"two_hand": false
+},
+"12039": {
+"dps": null,
+"ilvl": 33,
+"two_hand": false
+},
+"12522": {
+"dps": null,
+"ilvl": 15,
+"two_hand": false
+},
+"1310": {
+"dps": null,
+"ilvl": 20,
+"two_hand": false
+},
+"1319": {
+"dps": null,
+"ilvl": 25,
+"two_hand": false
+},
+"14752": {
+"dps": null,
+"ilvl": 27,
+"two_hand": false
+},
+"14773": {
+"dps": null,
+"ilvl": 39,
+"two_hand": false
+},
+"148": {
+"dps": null,
+"ilvl": 1,
+"two_hand": false
+},
+"15558": {
+"dps": null,
+"ilvl": 37,
+"two_hand": false
+},
+"15933": {
+"dps": null,
+"ilvl": 15,
+"two_hand": false
+},
+"19509": {
+"dps": null,
+"ilvl": 42,
+"two_hand": false
+},
+"1988": {
+"dps": null,
+"ilvl": 38,
+"two_hand": false
+},
+"2043": {
+"dps": null,
+"ilvl": 35,
+"two_hand": false
+},
+"2073": {
+"dps": 7.5,
+"ilvl": 15,
+"two_hand": false
+},
+"2266": {
+"dps": 7.0,
+"ilvl": 13,
+"two_hand": false
+},
+"250528": {
+"dps": null,
+"ilvl": 25,
+"two_hand": false
+},
+"2519": {
+"dps": null,
+"ilvl": 15,
+"two_hand": false
+},
+"252425": {
+"dps": null,
+"ilvl": 15,
+"two_hand": false
+},
+"253885": {
+"dps": null,
+"ilvl": 15,
+"two_hand": false
+},
+"2579": {
+"dps": null,
+"ilvl": 14,
+"two_hand": false
+},
+"263411": {
+"dps": null,
+"ilvl": 16,
+"two_hand": false
+},
+"270002": {
+"dps": null,
+"ilvl": 15,
+"two_hand": false
+},
+"270053": {
+"dps": null,
+"ilvl": 35,
+"two_hand": false
+},
+"270229": {
+"dps": null,
+"ilvl": 18,
+"two_hand": false
+},
+"270230": {
+"dps": null,
+"ilvl": 18,
+"two_hand": false
+},
+"270260": {
+"dps": null,
+"ilvl": 18,
+"two_hand": false
+},
+"270261": {
+"dps": null,
+"ilvl": 18,
+"two_hand": false
+},
+"271096": {
+"dps": null,
+"ilvl": 18,
+"two_hand": false
+},
+"271097": {
+"dps": null,
+"ilvl": 18,
+"two_hand": false
+},
+"271205": {
+"dps": null,
+"ilvl": 20,
+"two_hand": false
+},
+"271207": {
+"dps": null,
+"ilvl": 22,
+"two_hand": false
+},
+"273025": {
+"dps": null,
+"ilvl": 31,
+"two_hand": false
+},
+"273038": {
+"dps": null,
+"ilvl": 34,
+"two_hand": false
+},
+"273041": {
+"dps": null,
+"ilvl": 33,
+"two_hand": false
+},
+"273042": {
+"dps": null,
+"ilvl": 33,
+"two_hand": false
+},
+"273049": {
+"dps": null,
+"ilvl": 35,
+"two_hand": false
+},
+"273806": {
+"dps": null,
+"ilvl": 26,
+"two_hand": false
+},
+"273810": {
+"dps": null,
+"ilvl": 30,
+"two_hand": false
+},
+"273817": {
+"dps": 22.97,
+"ilvl": 28,
+"two_hand": true
+},
+"273825": {
+"dps": null,
+"ilvl": 31,
+"two_hand": false
+},
+"274068": {
+"dps": null,
+"ilvl": 34,
+"two_hand": false
+},
+"274599": {
+"dps": null,
+"ilvl": 39,
+"two_hand": false
+},
+"274601": {
+"dps": 35.74,
+"ilvl": 40,
+"two_hand": true
+},
+"274605": {
+"dps": null,
+"ilvl": 40,
+"two_hand": false
+},
+"274607": {
+"dps": null,
+"ilvl": 41,
+"two_hand": false
+},
+"276899": {
+"dps": null,
+"ilvl": 38,
+"two_hand": false
+},
+"277218": {
+"dps": null,
+"ilvl": 28,
+"two_hand": false
+},
+"279836": {
+"dps": null,
+"ilvl": 36,
+"two_hand": false
+},
+"279837": {
+"dps": null,
+"ilvl": 36,
+"two_hand": false
+},
+"279841": {
+"dps": 31.21,
+"ilvl": 36,
+"two_hand": true
+},
+"279849": {
+"dps": null,
+"ilvl": 36,
+"two_hand": false
+},
+"279867": {
+"dps": null,
+"ilvl": 23,
+"two_hand": false
+},
+"279870": {
+"dps": null,
+"ilvl": 24,
+"two_hand": false
+},
+"279884": {
+"dps": null,
+"ilvl": 42,
+"two_hand": false
+},
+"279894": {
+"dps": 9.57,
+"ilvl": 18,
+"two_hand": false
+},
+"279895": {
+"dps": 15.97,
+"ilvl": 18,
+"two_hand": true
+},
+"279897": {
+"dps": null,
+"ilvl": 17,
+"two_hand": false
+},
+"279898": {
+"dps": null,
+"ilvl": 17,
+"two_hand": false
+},
+"279899": {
+"dps": null,
+"ilvl": 17,
+"two_hand": false
+},
+"280095": {
+"dps": null,
+"ilvl": 17,
+"two_hand": false
+},
+"280766": {
+"dps": null,
+"ilvl": 33,
+"two_hand": false
+},
+"2817": {
+"dps": null,
+"ilvl": 12,
+"two_hand": false
+},
+"282283": {
+"dps": null,
+"ilvl": 32,
+"two_hand": false
+},
+"284715": {
+"dps": null,
+"ilvl": 22,
+"two_hand": false
+},
+"2865": {
+"dps": null,
+"ilvl": 21,
+"two_hand": false
+},
+"2866": {
+"dps": null,
+"ilvl": 23,
+"two_hand": false
+},
+"286737": {
+"dps": null,
+"ilvl": 8,
+"two_hand": false
+},
+"286981": {
+"dps": null,
+"ilvl": 21,
+"two_hand": false
+},
+"286992": {
+"dps": null,
+"ilvl": 33,
+"two_hand": false
+},
+"287069": {
+"dps": 15.79,
+"ilvl": 34,
+"two_hand": false
+},
+"2906": {
+"dps": null,
+"ilvl": 28,
+"two_hand": false
+},
+"2933": {
+"dps": null,
+"ilvl": 31,
+"two_hand": false
+},
+"2975": {
+"dps": null,
+"ilvl": 14,
+"two_hand": false
+},
+"2980": {
+"dps": null,
+"ilvl": 15,
+"two_hand": false
+},
+"3158": {
+"dps": null,
+"ilvl": 12,
+"two_hand": false
+},
+"3230": {
+"dps": null,
+"ilvl": 27,
+"two_hand": false
+},
+"3342": {
+"dps": null,
+"ilvl": 15,
+"two_hand": false
+},
+"3480": {
+"dps": null,
+"ilvl": 22,
+"two_hand": false
+},
+"3748": {
+"dps": null,
+"ilvl": 28,
+"two_hand": false
+},
+"3754": {
+"dps": null,
+"ilvl": 33,
+"two_hand": false
+},
+"3841": {
+"dps": null,
+"ilvl": 35,
+"two_hand": false
+},
+"3844": {
+"dps": null,
+"ilvl": 36,
+"two_hand": false
+},
+"4048": {
+"dps": null,
+"ilvl": 31,
+"two_hand": false
+},
+"4071": {
+"dps": null,
+"ilvl": 31,
+"two_hand": false
+},
+"4072": {
+"dps": null,
+"ilvl": 30,
+"two_hand": false
+},
+"4316": {
+"dps": null,
+"ilvl": 22,
+"two_hand": false
+},
+"4318": {
+"dps": null,
+"ilvl": 26,
+"two_hand": false
+},
+"4385": {
+"dps": null,
+"ilvl": 30,
+"two_hand": false
+},
+"4727": {
+"dps": null,
+"ilvl": 38,
+"two_hand": false
+},
+"5195": {
+"dps": null,
+"ilvl": 22,
+"two_hand": false
+},
+"5198": {
+"dps": 22.31,
+"ilvl": 22,
+"two_hand": false
+},
+"5201": {
+"dps": 14.17,
+"ilvl": 22,
+"two_hand": true
+},
+"5444": {
+"dps": null,
+"ilvl": 22,
+"two_hand": false
+},
+"5976": {
+"dps": null,
+"ilvl": 1,
+"two_hand": false
+},
+"6040": {
+"dps": null,
+"ilvl": 37,
+"two_hand": false
+},
+"6085": {
+"dps": null,
+"ilvl": 13,
+"two_hand": false
+},
+"6087": {
+"dps": null,
+"ilvl": 24,
+"two_hand": false
+},
+"6097": {
+"dps": null,
+"ilvl": 1,
+"two_hand": false
+},
+"6117": {
+"dps": null,
+"ilvl": 1,
+"two_hand": false
+},
+"6256": {
+"dps": 1.0,
+"ilvl": 1,
+"two_hand": true
+},
+"6388": {
+"dps": null,
+"ilvl": 30,
+"two_hand": false
+},
+"6594": {
+"dps": null,
+"ilvl": 28,
+"two_hand": false
+},
+"6757": {
+"dps": null,
+"ilvl": 38,
+"two_hand": false
+},
+"6830": {
+"dps": 38.82,
+"ilvl": 44,
+"two_hand": true
+},
+"6903": {
+"dps": null,
+"ilvl": 28,
+"two_hand": false
+},
+"6908": {
+"dps": null,
+"ilvl": 27,
+"two_hand": false
+},
+"6910": {
+"dps": null,
+"ilvl": 29,
+"two_hand": false
+},
+"6975": {
+"dps": 35.56,
+"ilvl": 40,
+"two_hand": true
+},
+"7001": {
+"dps": 29.0,
+"ilvl": 29,
+"two_hand": false
+},
+"7003": {
+"dps": null,
+"ilvl": 26,
+"two_hand": false
+},
+"7048": {
+"dps": null,
+"ilvl": 29,
+"two_hand": false
+},
+"7050": {
+"dps": null,
+"ilvl": 32,
+"two_hand": false
+},
+"7281": {
+"dps": null,
+"ilvl": 14,
+"two_hand": false
+},
+"7408": {
+"dps": null,
+"ilvl": 33,
+"two_hand": false
+},
+"7411": {
+"dps": null,
+"ilvl": 31,
+"two_hand": false
+},
+"7436": {
+"dps": null,
+"ilvl": 35,
+"two_hand": false
+},
+"7459": {
+"dps": null,
+"ilvl": 38,
+"two_hand": false
+},
+"7606": {
+"dps": null,
+"ilvl": 22,
+"two_hand": false
+},
+"7719": {
+"dps": null,
+"ilvl": 42,
+"two_hand": false
+},
+"8183": {
+"dps": 10.96,
+"ilvl": 27,
+"two_hand": false
+},
+"859": {
+"dps": null,
+"ilvl": 17,
+"two_hand": false
+},
+"9538": {
+"dps": null,
+"ilvl": 37,
+"two_hand": false
+},
+"9624": {
+"dps": null,
+"ilvl": 37,
+"two_hand": false
+},
+"9625": {
+"dps": null,
+"ilvl": 37,
+"two_hand": false
+},
+"9756": {
+"dps": null,
+"ilvl": 14,
+"two_hand": false
+},
+"9779": {
+"dps": null,
+"ilvl": 18,
+"two_hand": false
+},
+"9866": {
+"dps": null,
+"ilvl": 38,
+"two_hand": false
+},
+"9870": {
+"dps": null,
+"ilvl": 36,
+"two_hand": false
+}
+}

@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forever Crew</title>
+<meta name="description" content="Levels, dings and great upgrades for a crew of friends' characters, updated every hour.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 19l6-7 4 4 8-10' fill='none' stroke='%238788EE' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light dark;
+  --color-fg: #1f1e1c; --color-fg-muted: #6b6a66; --color-bg: #faf9f5; --color-panel: #ffffff; --color-border-line: #e5e3dc;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --font-serif: Georgia, "Times New Roman", serif;
+  --cds-font-size-caption: 12px; --cds-font-size-body: 14px; --cds-font-size-heading: 17px; --cds-font-size-title: 30px;
+  --cds-font-weight-medium: 600;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 12px; --cds-gap-lg: 16px; --cds-gap-xl: 28px;
+  --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 16px; --cds-radius: 10px;
+  --cds-text-secondary: #6b6a66; --cds-chart-grid: #eeece6; --cds-chart-axis: #cfccc3;
+  --cds-surface-popover: #ffffff; --cds-border: #e5e3dc; --cds-shadow-popover: 0 4px 14px rgba(0, 0, 0, .12);
+  --cds-dur-slow: 300ms; --cds-ease-out: ease-out;
+  --skeleton: #eeece6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fg: #ecebe6; --color-fg-muted: #a6a49c; --color-bg: #1a1917; --color-panel: #24231f; --color-border-line: #3a3833;
+    --cds-text-secondary: #a6a49c; --cds-chart-grid: #2e2d29; --cds-chart-axis: #4d4b45;
+    --cds-surface-popover: #2b2a26; --cds-border: #3a3833; --cds-shadow-popover: 0 4px 14px rgba(0, 0, 0, .45);
+    --skeleton: #2e2d29;
+  }
+}
+html, body { background: var(--color-bg); }
+body { margin: 0; color: var(--color-fg); font: 14px/1.45 var(--font-sans); }
+main { max-width: 1200px; margin: 0 auto; padding: 24px 20px 8px; }
+a { color: inherit; }
+.dash-skeleton { background: var(--skeleton); border-radius: 6px; min-height: 1em; }
+.fc-how code { font-size: 12px; background: color-mix(in srgb, var(--color-fg) 7%, transparent); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
+.fc-foot { max-width: 1200px; margin: 0 auto; padding: 20px 20px 32px; color: var(--color-fg-muted); font-size: 12px; }
+.fc-foot p { margin: 0 0 6px; max-width: 80ch; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" integrity="sha512-vc58qvvBdrDR4etbxMdlTt4GBQk1qjvyORR2nrsPsFPyrs+/u5c3+1Ct6upOgdZoIl7eq6k3a1UPDSNAQi/32A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+// A small runtime: the page's calculations and drawings register here, and the loader at the end of the page runs them.
+const calcs = {}, draws = {}, onDatas = [], DATA = {}, STATUS = {};
+window.dash = {
+  calc: (id, spec) => { calcs[id] = spec; },
+  draw: (name, fn) => { draws[name] = fn; },
+  onData: (fn) => { onDatas.push(fn); },
+  colors: ['#4e79a7', '#f28e2b', '#e15759', '#76b7b2', '#59a14f', '#b07aa1', '#edc948', '#ff9da7', '#9c755f', '#bab0ac'],
+  data: (id) => (id in calcs
+    ? { status: calcs[id].status || 'loading', data: calcs[id].value }
+    : { status: STATUS[id] || 'loading', data: DATA[id] }),
+};
+</script>
+</head>
+<body>
+<main id="dash-root">
+<style>
+/* Layout: a header line, a grid of character cards (level badge first), then the level race chart. */
+.fc { display: grid; gap: var(--cds-gap-xl); color: var(--color-fg); font-family: var(--font-sans); }
+.fc-title { font-family: var(--font-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+.fc-lede { margin: var(--cds-gap-xs) 0 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); }
+.fc-lede b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.fc-h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); text-wrap: balance; }
+.fc-note { margin: 0 0 var(--cds-gap-md); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); max-width: 65ch; }
+.fc-msg { margin: 0; color: var(--color-fg-muted); }
+
+.fc-roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: var(--cds-gap-md); min-height: 220px; }
+/* Each card takes its class color (--class-color) for its glow, border, emblem and level ring. */
+.fc-card { --cc: var(--class-color, var(--color-fg-muted)); --cc-ink: color-mix(in srgb, var(--cc) 62%, var(--color-fg));
+  position: relative; overflow: hidden; isolation: isolate; min-width: 0;
+  background:
+    radial-gradient(110% 85% at 100% 0%, color-mix(in srgb, var(--cc) 24%, transparent), transparent 65%),
+    linear-gradient(180deg, color-mix(in srgb, var(--cc) 7%, var(--color-panel)), var(--color-panel) 75%);
+  border: 1px solid color-mix(in srgb, var(--cc) 45%, var(--color-border-line)); border-radius: var(--cds-radius);
+  padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-md); align-content: start; }
+.fc-sigil { position: absolute; z-index: -1; right: -20px; top: -16px; width: 136px; height: 136px; color: var(--cc); opacity: .18; transform: rotate(-12deg); pointer-events: none; }
+.fc-glyph path, .fc-glyph circle { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.fc-emblem { width: 16px; height: 16px; flex: none; color: var(--cc-ink); }
+.fc-emblem path, .fc-emblem circle { stroke-width: 2; }
+.fc-class { color: var(--cc-ink); font-weight: var(--cds-font-weight-medium); }
+.fc-card-top { display: flex; gap: var(--cds-gap-md); align-items: center; min-width: 0; }
+.fc-ring { --p: 0; --tone: color-mix(in srgb, var(--cc) 80%, var(--color-fg)); position: relative; flex: none; width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--tone) calc(var(--p) * 1%), color-mix(in srgb, var(--cc) 16%, var(--color-border-line)) 0); }
+.fc-face { width: 66px; height: 66px; border-radius: 50%; object-fit: cover; display: block; background: var(--color-panel); box-shadow: 0 0 0 2px var(--color-panel); }
+.fc-badge { position: absolute; right: -4px; bottom: -2px; min-width: 26px; height: 26px; padding: 0 5px; box-sizing: border-box; border-radius: 13px; display: grid; place-items: center;
+  background: var(--color-panel); border: 2px solid var(--tone); font-family: var(--font-serif); font-size: 14px; line-height: 1; font-variant-numeric: tabular-nums; }
+.fc-ring-inner { width: 64px; height: 64px; border-radius: 50%; background: var(--color-panel); display: grid; place-content: center; text-align: center; line-height: 1.05; }
+.fc-ring-num { font-family: var(--font-serif); font-size: 26px; font-variant-numeric: tabular-nums; }
+.fc-ring-lbl { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-fg-muted); }
+.fc-who { min-width: 0; display: grid; gap: 2px; }
+.fc-name { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); overflow-wrap: anywhere; }
+.fc-name a { color: inherit; text-decoration: none; }
+.fc-name a:hover, .fc-name a:focus-visible { text-decoration: underline; }
+.fc-sub { margin: 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.fc-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.fc-chip { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 1px 8px; }
+.fc-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cds-gap-sm) var(--cds-gap-md); margin: 0;
+  padding-top: var(--cds-pad-md); border-top: 1px solid color-mix(in srgb, var(--cc) 28%, var(--color-border-line)); }
+.fc-stats div { min-width: 0; }
+.fc-stats dt { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .02em; }
+.fc-stats dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.fc-player { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+
+.fc-chart { position: relative; min-height: 260px; }
+.fc-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fc-chart .tick text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-sans); }
+.fc-chart .domain, .fc-chart .tick line { stroke: var(--cds-chart-axis); }
+.fc-chart .fc-grid line { stroke: var(--cds-chart-grid); }
+.fc-chart .fc-grid .domain { display: none; }
+.fc-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); margin: var(--cds-gap-sm) 0 0; padding: 0; list-style: none; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fc-legend li { display: flex; align-items: center; gap: 6px; }
+.fc-swatch { width: 14px; height: 3px; border-radius: 2px; }
+.fc-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+.fc-tip b { display: block; font-weight: var(--cds-font-weight-medium); }
+.fc-tip span { color: var(--cds-text-secondary); }
+
+.fc { container-type: inline-size; }
+/* Four awards: one column on phones, 2 x 2 on tablets, one row on wide screens, so none sits alone. */
+.fc-awards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cds-gap-md); }
+@container (min-width: 520px) { .fc-awards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 1000px) { .fc-awards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.fc-award { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); display: grid; gap: 2px; align-content: start; min-width: 0; }
+.fc-award-title { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: var(--cds-font-size-heading); }
+.fc-award-what { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fc-award-row { display: flex; align-items: center; gap: var(--cds-gap-sm); margin-top: var(--cds-gap-sm); min-width: 0; }
+.fc-award-who { display: flex; align-items: center; gap: var(--cds-gap-sm); min-width: 0; min-height: 40px; flex: 1; }
+.fc-award-names { min-width: 0; display: grid; }
+.fc-award-names b { font-weight: var(--cds-font-weight-medium); overflow-wrap: anywhere; }
+.fc-award-value { margin: 0; font-family: var(--font-serif); font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fc-award-value small { font-family: var(--font-sans); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-left: 3px; }
+.fc-award-none { margin: var(--cds-gap-sm) 0 0; color: var(--color-fg-muted); }
+.fc-faces { display: flex; flex: none; }
+.fc-mini { --cc: var(--color-border-line); width: 36px; height: 36px; box-sizing: border-box; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--cc) 80%, var(--color-fg)); background: var(--color-panel);
+  object-fit: cover; flex: none; display: grid; place-items: center; font-size: var(--cds-font-size-caption); }
+.fc-faces .fc-mini + .fc-mini { margin-left: -10px; }
+
+.fc-feeds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--cds-gap-xl) var(--cds-gap-lg); align-items: start; }
+.fc-feeds > section { min-width: 0; }
+.fc-feed { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--cds-gap-sm); }
+.fc-feed.dash-skeleton { min-height: 100px; }
+.fc-feed li { --cc-ink: color-mix(in srgb, var(--cc, var(--color-fg)) 62%, var(--color-fg)); display: flex; gap: var(--cds-gap-sm); align-items: center; min-width: 0;
+  padding: var(--cds-pad-sm) var(--cds-pad-md); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+.fc-feed-text { min-width: 0; display: grid; gap: 2px; }
+.fc-feed-main { overflow-wrap: anywhere; }
+.fc-feed-main b { font-weight: var(--cds-font-weight-medium); }
+.fc-feed-meta { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fc-ding { font-family: var(--font-serif); letter-spacing: .05em; color: var(--cc-ink); margin-right: 4px; }
+.fc-tag { display: inline-block; font-size: var(--cds-font-size-caption); border: 1px solid currentColor; border-radius: 999px; padding: 0 8px; margin-left: 6px; white-space: nowrap; }
+.fc-item { text-decoration: none; font-weight: var(--cds-font-weight-medium); }
+.fc-item:hover, .fc-item:focus-visible { text-decoration: underline; }
+/* Item quality colors from the game, mixed toward the text color so they read on both themes. */
+.fc-q-poor { color: color-mix(in srgb, #9D9D9D 70%, var(--color-fg)); }
+.fc-q-common { color: var(--color-fg); }
+.fc-q-uncommon { color: color-mix(in srgb, #1EFF00 50%, var(--color-fg)); }
+.fc-q-rare { color: color-mix(in srgb, #0070DD 75%, var(--color-fg)); }
+.fc-q-epic { color: color-mix(in srgb, #A335EE 75%, var(--color-fg)); }
+.fc-q-legendary { color: color-mix(in srgb, #FF8000 75%, var(--color-fg)); }
+
+.fc-how p { margin: 0 0 var(--cds-gap-sm); max-width: 65ch; }
+.fc-how q { font-style: italic; }
+@media (prefers-reduced-motion: no-preference) {
+  .fc-ring { transition: background var(--cds-dur-slow) var(--cds-ease-out); }
+}
+</style>
+
+<div class="fc">
+  <header id="crew-header">
+    <h1 class="fc-title">Forever Crew</h1>
+    <p class="fc-lede">Checked <span data-draw="checked" class="dash-skeleton"></span>. The page updates every hour from Blizzard's character data.</p>
+  </header>
+
+  <!-- Hall of fame: commented out for now. The awards calculation and drawings stay in the scripts, so removing these comment markers brings it back.
+  <section id="hall-of-fame" aria-labelledby="hall-of-fame-h">
+    <h2 class="fc-h2" id="hall-of-fame-h">Hall of fame</h2>
+    <div class="fc-awards">
+      <article class="fc-award" id="award-ding-machine">
+        <p class="fc-award-title">Ding machine</p>
+        <p class="fc-award-what">Most levels gained in the last 7 days</p>
+        <div class="fc-award-row" data-award-row="week_levels">
+          <div class="fc-award-who dash-skeleton" data-draw="award-who" data-award="week_levels"></div>
+          <p class="fc-award-value">+<span data-draw="award-value" data-award="week_levels"></span><small>levels</small></p>
+        </div>
+        <p class="fc-award-none" data-award-none="week_levels" hidden>Nobody has gained a level in the last 7 days.</p>
+      </article>
+      <article class="fc-award" id="award-best-dressed">
+        <p class="fc-award-title">Best dressed</p>
+        <p class="fc-award-what">Highest gear score</p>
+        <div class="fc-award-row">
+          <div class="fc-award-who dash-skeleton" data-draw="award-who" data-award="best_gear"></div>
+          <p class="fc-award-value"><span data-draw="award-value" data-award="best_gear"></span><small>gear score</small></p>
+        </div>
+      </article>
+      <article class="fc-award" id="award-bloodthirsty">
+        <p class="fc-award-title">Bloodthirsty</p>
+        <p class="fc-award-what">Most honorable kills</p>
+        <div class="fc-award-row">
+          <div class="fc-award-who dash-skeleton" data-draw="award-who" data-award="most_hks"></div>
+          <p class="fc-award-value"><span data-draw="award-value" data-award="most_hks"></span><small>kills</small></p>
+        </div>
+      </article>
+      <article class="fc-award" id="award-missing">
+        <p class="fc-award-title">Missing in action</p>
+        <p class="fc-award-what">Longest since last played</p>
+        <div class="fc-award-row">
+          <div class="fc-award-who dash-skeleton" data-draw="award-who" data-award="longest_away"></div>
+          <p class="fc-award-value"><span data-draw="award-value" data-award="longest_away"></span><small>days</small></p>
+        </div>
+      </article>
+    </div>
+  </section>
+  -->
+
+  <section id="characters" aria-labelledby="characters-h">
+    <h2 class="fc-h2" id="characters-h">Characters</h2>
+    <div class="fc-roster dash-skeleton" data-draw="roster" data-fetchpriority="high"></div>
+  </section>
+
+  <div class="fc-feeds">
+    <section id="ding-feed" aria-labelledby="ding-feed-h">
+      <h2 class="fc-h2" id="ding-feed-h">Ding feed</h2>
+      <p class="fc-note">Dates are the logout that saved the new level. The game doesn't record the moment of the ding, only that it happened during that play session.</p>
+      <ol class="fc-feed dash-skeleton" data-draw="dings" data-source="dings"></ol>
+      <p class="fc-msg" id="dings-empty" hidden>No dings yet. Every hour the site compares everyone's level with the hour before.</p>
+    </section>
+    <section id="great-upgrades" aria-labelledby="great-upgrades-h">
+      <h2 class="fc-h2" id="great-upgrades-h">Great upgrades</h2>
+      <p class="fc-note">Every hour the site compares everyone's gear with the hour before. A new purple or blue item, a weapon with 10% more damage per second, a big jump in item level for that slot, or a filled empty slot shows up here, dated by the logout that saved it. Shirts and tabards don't count.</p>
+      <ol class="fc-feed dash-skeleton" data-draw="upgrades" data-source="upgrades"></ol>
+      <p class="fc-msg" id="upgrades-empty" hidden>No great upgrades yet. Keeping an eye on <span data-draw="gear-count" data-source="gear_count"></span> equipped items.</p>
+    </section>
+  </div>
+
+  <section id="level-race" aria-labelledby="level-race-h">
+    <h2 class="fc-h2" id="level-race-h">Levels over time</h2>
+    <p class="fc-note">Each line is one character, up to the level cap of 60. Filled dots come from Blizzard's character data; hollow dots are levels noted by hand.</p>
+    <div class="fc-chart dash-skeleton" data-draw="levels-chart" data-source="levels"></div>
+  </section>
+
+  <section id="add-someone" class="fc-how" aria-labelledby="add-someone-h">
+    <h2 class="fc-h2" id="add-someone-h">Add someone</h2>
+    <p>Add the character to <code>crew.json</code> in this site's GitHub repository, for example <code>{"name": "Firstname Surname", "region": "eu", "player": "Sam"}</code>. The next hourly update looks it up on Blizzard, gets its portrait and adds a card. Taking a character out of <code>crew.json</code> removes everything the site keeps about it.</p>
+    <p class="fc-note">Blizzard saves a character when it logs out, so that is when the site sees new levels and gear. A character shows up once it is level 10 or higher, and only if its Battle.net account allows community sites and apps (Account Settings → Privacy → Game Data &amp; Profile).</p>
+  </section>
+</div>
+
+<script>
+dash.calc('dings', {
+  title: 'Dings',
+  description: "Each time a character's level went up between two points in the level history, newest first. Dated by the logout that saved the new level, or by when it was noted for levels told in chat.",
+  inputs: ['levels'],
+  fn: (levels) => {
+    const out = [];
+    d3.group(levels, (p) => p.name).forEach((points, name) => {
+      const s = points.slice().sort((a, b) => new Date(a.at) - new Date(b.at));
+      for (let i = 1; i < s.length; i++) {
+        const from = Number(s[i - 1].level), to = Number(s[i].level);
+        if (to > from) out.push({ name, at: s[i].logout || s[i].at, from, to, gained: to - from, source: s[i].source });
+      }
+    });
+    return out.sort((a, b) => new Date(b.at) - new Date(a.at));
+  },
+});
+
+dash.calc('awards', {
+  title: 'Hall of fame',
+  description: 'Who leads each award. Levels gained count from the last level-history point before the 7 days began, or from the first point for newer characters. Days away are whole days since the last login.',
+  inputs: ['levels', 'characters'],
+  fn: (levels, characters) => {
+    const DAY = 864e5, now = Date.now();
+    const leaders = (list) => {
+      const max = d3.max(list, (d) => d.value);
+      return { names: list.filter((d) => d.value === max).map((d) => d.name).join(', '), value: max };
+    };
+    const byName = d3.group(levels, (p) => p.name);
+    const gains = characters.map((c) => {
+      const pts = (byName.get(c.name) || []).map((p) => ({ t: +new Date(p.at), level: Number(p.level) })).sort((a, b) => a.t - b.t);
+      if (!pts.length) return { name: c.name, value: 0 };
+      const before = pts.filter((p) => p.t <= now - 7 * DAY);
+      const base = before.length ? before[before.length - 1] : pts[0];
+      return { name: c.name, value: pts[pts.length - 1].level - base.level };
+    });
+    // The oldest login has the smallest timestamp, so leaders() on the negated time finds it.
+    const away = leaders(characters.map((c) => ({ name: c.name, value: -new Date(c.last_active) })));
+    return [
+      { award: 'week_levels', ...leaders(gains) },
+      { award: 'best_gear', ...leaders(characters.map((c) => ({ name: c.name, value: Number(c.gearscore) }))) },
+      { award: 'most_hks', ...leaders(characters.map((c) => ({ name: c.name, value: Number(c.honorable_kills) }))) },
+      { award: 'longest_away', names: away.names, value: Math.max(0, Math.floor((now + away.value) / DAY)) },
+    ];
+  },
+});
+
+dash.calc('gear_count', {
+  title: 'Items watched',
+  description: 'How many equipped items the site compares every hour.',
+  inputs: ['gear'],
+  fn: (gear) => gear.length,
+});
+</script>
+
+<script>
+(function () {
+  const MAX_LEVEL = 60; // WoW Forever's level cap
+  const CLASS_COLORS = { Warrior: '#C69B6D', Paladin: '#F48CBA', Hunter: '#AAD372', Rogue: '#FFF468', Priest: '#FFFFFF',
+    Shaman: '#0070DD', Mage: '#3FC7EB', Warlock: '#8788EE', Druid: '#FF7C0A' };
+  // Simple class emblems on a 24-unit grid, drawn as outlines. "c:x,y,r" is a circle.
+  const SIGILS = {
+    Warrior: ['M12 2.5l2 3.5v9.5h-4V6z', 'M7 15.5h10', 'M12 15.5v4.5', 'c:12,21.3,1.2'],
+    Paladin: ['M12 2.5l7.5 3v6c0 5-3.5 8.5-7.5 10-4-1.5-7.5-5-7.5-10v-6z', 'M12 7v10M8 11h8'],
+    Hunter: ['M7 3c6 3.5 6 14.5 0 18', 'M7 3v18', 'M3 12h16', 'M16 9l3 3-3 3', 'M5 12L3 10M5 12l-2 2'],
+    Rogue: ['M9 12L20 4l-8 11z', 'M7 12.5l4.5 4.5', 'M9.3 14.7L5.5 18.5', 'c:4.6,19.4,1.2'],
+    Priest: ['c:12,12,3.5', 'M12 2v4M12 18v4M2 12h4M18 12h4', 'M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8'],
+    Shaman: ['M13.5 2L5.5 13.5h6L10 22l8.5-12h-6z'],
+    Mage: ['M12 2.5l2.2 7.3 7.3 2.2-7.3 2.2L12 21.5l-2.2-7.3L2.5 12l7.3-2.2z', 'M19.5 2.5v3M18 4h3'],
+    Warlock: ['M12 2.5c.5 3.5 6 6 6 11.5a6 6 0 0 1-12 0c0-3 1.8-4.6 3-6.5.5 2 1.4 3.2 2.6 3.8-.4-3.3-.2-6.1.4-8.8z', 'M12 20.5c-1.7 0-2.8-1.2-2.8-2.8 0-1.5 1.1-2.4 1.9-3.7.8 1.3 3.7 2.3 3.7 3.7 0 1.6-1.1 2.8-2.8 2.8z'],
+    Druid: ['M4.5 19.5C4.5 10 10 4.5 19.5 4.5 19.5 14 14 19.5 4.5 19.5z', 'M4.5 19.5L15 9', 'M9.5 14.5H14M12.5 11.5V8'],
+  };
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const PORTRAIT = /^portraits\/\d+\.jpg$/;
+  const ARMORY_SOURCES = ['Blizzard', 'ClassicArmory']; // looked up, rather than noted by hand
+  function sigil(cls, className) {
+    const parts = SIGILS[cls];
+    if (!parts) return null;
+    const svg = document.createElementNS(SVGNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('class', className);
+    svg.setAttribute('aria-hidden', 'true');
+    parts.forEach((p) => {
+      let el;
+      if (p.startsWith('c:')) {
+        const [cx, cy, r] = p.slice(2).split(',');
+        el = document.createElementNS(SVGNS, 'circle');
+        el.setAttribute('cx', cx); el.setAttribute('cy', cy); el.setAttribute('r', r);
+      } else {
+        el = document.createElementNS(SVGNS, 'path');
+        el.setAttribute('d', p);
+      }
+      svg.append(el);
+    });
+    return svg;
+  }
+  const enc = (s) => String(s).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
+  const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const fmtWhen = d3.timeFormat('%b %-d, %H:%M');
+  const fmtDay = d3.timeFormat('%b %-d');
+
+  function h(tag, cls, text) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = String(text);
+    return el;
+  }
+  function mark(el, field, name) {
+    el.dataset.source = 'characters';
+    el.dataset.field = field;
+    el.dataset.where = 'name=' + enc(name);
+    return el;
+  }
+  function byLevel(rows) {
+    return rows.slice().sort((a, b) => (Number(b.level) - Number(a.level)) || String(a.name).localeCompare(String(b.name)));
+  }
+  // Day only: a login time is a rough signal, and the day reads at a glance.
+  function lastDay(iso) {
+    const t = new Date(iso);
+    if (isNaN(t)) return '—';
+    const diff = Math.round((d3.timeDay.floor(new Date()) - d3.timeDay.floor(t)) / 864e5);
+    if (diff <= 0) return 'Today';
+    if (diff === 1) return 'Yesterday';
+    return fmtDay(t);
+  }
+  // Returns the rows when ready, null while loading, and writes a message for other states.
+  function ready(el, id, emptyText, errorText) {
+    const g = dash.data(id);
+    if (g.status === 'loading') return null;
+    el.classList.remove('dash-skeleton');
+    if (g.status === 'ok' && g.data.length) return g.data;
+    if (g.status === 'ok' || g.status === 'error') el.replaceChildren(h('p', 'fc-msg', g.status === 'ok' ? emptyText : errorText));
+    else el.replaceChildren(document.createTextNode('—'));
+    return null;
+  }
+  function inline(el, id, pick) {
+    const g = dash.data(id);
+    if (g.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    if (g.status !== 'ok' || !g.data.length) { el.replaceChildren(document.createTextNode('—')); return; }
+    el.replaceChildren(pick(g.data));
+  }
+
+  dash.draw('checked', (el) => {
+    const g = dash.data('status');
+    if (g.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    const t = new Date(g.status === 'ok' && g.data ? g.data.checked_at : NaN);
+    el.replaceChildren(document.createTextNode(isNaN(t) ? '—' : fmtWhen(t)));
+  });
+
+  function card(r) {
+    const art = h('article', 'fc-card');
+    art.id = 'char-' + slug(r.name);
+    art.style.setProperty('--class-color', CLASS_COLORS[r.class] || 'var(--color-fg-muted)');
+
+    const watermark = sigil(r['class'], 'fc-sigil fc-glyph');
+    if (watermark) art.append(watermark);
+
+    const top = h('div', 'fc-card-top');
+    const ring = h('div', 'fc-ring');
+    ring.style.setProperty('--p', Math.max(0, Math.min(100, Number(r.level) / MAX_LEVEL * 100)).toFixed(1));
+    ring.setAttribute('role', 'img');
+    ring.setAttribute('aria-label', r.name + ', level ' + r.level + ' of ' + MAX_LEVEL);
+    const levelOnly = () => {
+      const inner = h('div', 'fc-ring-inner');
+      inner.append(mark(h('span', 'fc-ring-num', r.level), 'level', r.name), h('span', 'fc-ring-lbl', 'level'));
+      return inner;
+    };
+    const face = String(r.portrait || '');
+    if (PORTRAIT.test(face)) {
+      const img = h('img', 'fc-face');
+      img.alt = '';
+      img.width = 66; img.height = 66;
+      img.onerror = () => ring.replaceChildren(levelOnly());
+      img.src = face;
+      ring.append(img, mark(h('span', 'fc-badge', r.level), 'level', r.name));
+    } else ring.append(levelOnly());
+
+    const who = h('div', 'fc-who');
+    const name = h('h3', 'fc-name');
+    const url = String(r.armory_url || '');
+    if (/^https?:\/\//.test(url)) {
+      const a = mark(h('a', null, r.name), 'name', r.name);
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('aria-label', r.name + ' on ClassicArmory (opens in a new tab)');
+      name.append(a);
+    } else name.append(mark(h('span', null, r.name), 'name', r.name));
+    const sub = h('p', 'fc-sub');
+    const emblem = sigil(r['class'], 'fc-emblem fc-glyph');
+    if (emblem) sub.append(emblem);
+    sub.append(mark(h('span', null, r.race), 'race', r.name));
+    if (r.spec) sub.append(mark(h('span', null, r.spec), 'spec', r.name));
+    sub.append(mark(h('span', 'fc-class', r['class']), 'class', r.name));
+    const chips = h('ul', 'fc-chips');
+    chips.append(h('li', 'fc-chip', [r.region, r.ruleset].filter(Boolean).join(' ')));
+    if (r.faction) chips.append(mark(h('li', 'fc-chip', r.faction), 'faction', r.name));
+    who.append(name, sub, chips);
+    top.append(ring, who);
+
+    const stats = h('dl', 'fc-stats');
+    const stat = (label, valueEl) => { const d = h('div'); d.append(h('dt', null, label), valueEl); stats.append(d); };
+    stat('Gear score', mark(h('dd', null, r.gearscore), 'gearscore', r.name));
+    stat('Honorable kills', mark(h('dd', null, d3.format(',')(Number(r.honorable_kills) || 0)), 'honorable_kills', r.name));
+    stat('Guild', r.guild ? mark(h('dd', null, r.guild), 'guild', r.name) : h('dd', null, 'None'));
+    stat('Last played', mark(h('dd', null, lastDay(r.last_active)), 'last_active', r.name));
+
+    art.append(top, stats);
+    if (r.player) {
+      const p = h('p', 'fc-player', 'Played by ');
+      p.append(mark(h('span', null, r.player), 'player', r.name));
+      art.append(p);
+    }
+    return art;
+  }
+
+  dash.draw('roster', (el) => {
+    const rows = ready(el, 'characters', 'No characters yet. Add some to crew.json.', "The character list didn't load. Reload the page to try again.");
+    if (!rows) return;
+    el.replaceChildren(...byLevel(rows).map(card));
+  });
+
+  dash.draw('levels-chart', (el) => {
+    const raw = ready(el, 'levels', 'No level history yet.', "The level history didn't load. Reload the page to try again.");
+    if (!raw) return;
+    const pts = raw.map((d) => ({ name: String(d.name), at: new Date(d.at), level: Number(d.level), source: String(d.source || '') }))
+      .filter((d) => !isNaN(d.at) && Number.isFinite(d.level));
+    const series = d3.groups(pts, (d) => d.name)
+      .map(([name, p]) => ({ name, p: p.sort((a, b) => a.at - b.at) }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    const color = new Map(series.map((s, i) => [s.name, dash.colors[i % dash.colors.length]]));
+
+    const W = Math.max(240, el.clientWidth), H = 260;
+    const m = { top: 14, right: 20, bottom: 28, left: 34 };
+    const iw = W - m.left - m.right, ih = H - m.top - m.bottom;
+    let [x0, x1] = d3.extent(pts, (d) => d.at);
+    const span = Math.max(+x1 - +x0, 864e5);
+    x0 = new Date(+x0 - span * 0.05); x1 = new Date(+x1 + span * 0.05);
+    const x = d3.scaleTime().domain([x0, x1]).range([0, iw]);
+    const [lo, hi] = d3.extent(pts, (d) => d.level);
+    const y = d3.scaleLinear().domain([Math.max(1, lo - 2), Math.min(MAX_LEVEL, hi + 2)]).range([ih, 0]);
+    // Hours while the history covers under two days, then days.
+    const spanDays = (+x1 - +x0) / 864e5;
+    const maxTicks = Math.max(2, Math.floor(iw / 80));
+    const xAxis = d3.axisBottom(x).tickSizeOuter(0);
+    if (spanDays < 2) xAxis.ticks(d3.timeHour.every(Math.max(1, Math.ceil(spanDays * 24 / maxTicks)))).tickFormat(d3.timeFormat('%H:%M'));
+    else xAxis.ticks(d3.timeDay.every(Math.max(1, Math.ceil(spanDays / maxTicks)))).tickFormat(fmtDay);
+    const yTicks = y.ticks(5).filter(Number.isInteger);
+
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', 'Character levels over time: ' + series.map((s) => `${s.name} reached level ${s.p[s.p.length - 1].level}`).join('; '));
+    const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`);
+    g.append('g').attr('class', 'fc-grid').call(d3.axisLeft(y).tickValues(yTicks).tickSize(-iw).tickFormat(''));
+    g.append('g').attr('transform', `translate(0,${ih})`).call(xAxis);
+    g.append('g').call(d3.axisLeft(y).tickValues(yTicks).tickFormat(d3.format('d')).tickSizeOuter(0));
+
+    const line = d3.line().x((d) => x(d.at)).y((d) => y(d.level));
+    const s = g.selectAll('.fc-series').data(series).join('g').attr('class', 'fc-series');
+    s.append('path').attr('d', (d) => line(d.p)).style('fill', 'none').style('stroke', (d) => color.get(d.name)).style('stroke-width', 2);
+    s.selectAll('circle').data((d) => d.p.map((p, i) => ({ ...p, last: i === d.p.length - 1 }))).join('circle')
+      .attr('cx', (d) => x(d.at)).attr('cy', (d) => y(d.level)).attr('r', (d) => (d.last ? 5.5 : 4))
+      .style('stroke', (d) => color.get(d.name)).style('stroke-width', 2)
+      .style('fill', (d) => (ARMORY_SOURCES.includes(d.source) ? color.get(d.name) : 'var(--color-panel)'));
+
+    const tip = h('div', 'fc-tip');
+    tip.hidden = true;
+    const show = (event, d) => {
+      tip.replaceChildren(h('b', null, d.name), h('div', null, 'Level ' + d.level), h('span', null, fmtWhen(d.at) + ' · ' + d.source));
+      tip.hidden = false;
+      const box = el.getBoundingClientRect();
+      const px = (m.left + x(d.at)) * box.width / W, py = (m.top + y(d.level)) * box.width / W;
+      const tw = tip.offsetWidth, th = tip.offsetHeight;
+      tip.style.left = Math.max(0, Math.min(box.width - tw, px - tw / 2)) + 'px';
+      tip.style.top = Math.max(0, py - th - 10) + 'px';
+    };
+    g.append('g').selectAll('circle').data(pts).join('circle')
+      .attr('cx', (d) => x(d.at)).attr('cy', (d) => y(d.level)).attr('r', 14)
+      .style('fill', 'transparent').style('cursor', 'pointer')
+      .on('pointerenter', show).on('pointerdown', show)
+      .on('pointerleave', () => { tip.hidden = true; });
+
+    const legend = h('ul', 'fc-legend');
+    series.forEach((d) => {
+      const li = h('li');
+      const sw = h('span', 'fc-swatch');
+      sw.style.background = color.get(d.name);
+      li.append(sw, h('span', null, d.name));
+      legend.append(li);
+    });
+    el.replaceChildren(svg.node(), legend, tip);
+  });
+
+  function charMap() {
+    const g = dash.data('characters');
+    return new Map(g.status === 'ok' ? g.data.map((c) => [c.name, c]) : []);
+  }
+  function mini(c, name) {
+    const src = c ? String(c.portrait || '') : '';
+    let el;
+    if (PORTRAIT.test(src)) {
+      el = h('img', 'fc-mini');
+      el.alt = '';
+      el.width = 36; el.height = 36;
+      el.src = src;
+    } else el = h('span', 'fc-mini', String(name || '?').charAt(0));
+    if (c && CLASS_COLORS[c['class']]) el.style.setProperty('--cc', CLASS_COLORS[c['class']]);
+    return el;
+  }
+  function tint(el, c) {
+    if (c && CLASS_COLORS[c['class']]) el.style.setProperty('--cc', CLASS_COLORS[c['class']]);
+    return el;
+  }
+
+  function awardRow(id) {
+    const g = dash.data('awards');
+    return { status: g.status, row: g.status === 'ok' && Array.isArray(g.data) ? g.data.find((r) => r.award === id) : null };
+  }
+  dash.onData(() => {
+    const { status, row } = awardRow('week_levels');
+    if (status !== 'ok') return;
+    const none = !row || !(Number(row.value) > 0);
+    document.querySelectorAll('[data-award-none="week_levels"]').forEach((p) => { p.hidden = !none; });
+    document.querySelectorAll('[data-award-row="week_levels"]').forEach((r) => { r.hidden = none; });
+  });
+  dash.draw('award-who', (el) => {
+    const { status, row } = awardRow(el.dataset.award);
+    if (status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    if (!row || !row.names) { el.replaceChildren(document.createTextNode('—')); return; }
+    const chars = charMap();
+    const names = String(row.names).split(', ');
+    const faces = h('div', 'fc-faces');
+    names.slice(0, 3).forEach((n) => faces.append(mini(chars.get(n), n)));
+    const label = h('div', 'fc-award-names');
+    const who = h('b', null, names.slice(0, 2).join(' & '));
+    who.dataset.source = 'awards'; who.dataset.field = 'names'; who.dataset.where = 'award=' + enc(row.award);
+    label.append(who);
+    if (names.length > 2) label.append(h('span', 'fc-feed-meta', '+' + (names.length - 2) + ' more'));
+    el.replaceChildren(faces, label);
+  });
+  dash.draw('award-value', (el) => {
+    const { status, row } = awardRow(el.dataset.award);
+    if (status === 'loading') return;
+    if (!row || !Number.isFinite(Number(row.value))) { el.replaceChildren(document.createTextNode('—')); return; }
+    const v = h('span', null, d3.format(',')(Number(row.value)));
+    v.dataset.source = 'awards'; v.dataset.field = 'value'; v.dataset.where = 'award=' + enc(row.award);
+    el.replaceChildren(v);
+  });
+
+  const FEED_LENGTH = 20; // newest entries shown in each feed
+  function feedCell(source, i) {
+    return (tag, field, text, cls) => {
+      const e = h(tag, cls || null, text);
+      e.dataset.source = source; e.dataset.field = field; e.dataset.row = String(i);
+      return e;
+    };
+  }
+  function feedMeta(parts) {
+    return h('div', 'fc-feed-meta', parts.filter(Boolean).join(' · '));
+  }
+
+  dash.draw('dings', (el) => {
+    const g = dash.data('dings');
+    if (g.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    const rows = g.status === 'ok' && Array.isArray(g.data) ? g.data : [];
+    document.querySelectorAll('#dings-empty').forEach((p) => { p.hidden = !(g.status === 'ok' && !rows.length); });
+    if (g.status === 'error') { el.replaceChildren(h('li', 'fc-msg', "The ding feed didn't load. Reload the page to try again.")); return; }
+    const chars = charMap();
+    el.replaceChildren(...rows.slice(0, FEED_LENGTH).map((d, i) => {
+      const c = chars.get(d.name);
+      const cell = feedCell('dings', i);
+      const main = h('div', 'fc-feed-main');
+      main.append(h('span', 'fc-ding', 'DING!'), cell('b', 'name', d.name), document.createTextNode(' reached level '), cell('b', 'to', d.to));
+      if (Number(d.gained) > 1) main.append(document.createTextNode(' (+'), cell('span', 'gained', d.gained), document.createTextNode(' levels)'));
+      const when = new Date(d.at);
+      const text = h('div', 'fc-feed-text');
+      text.append(main, feedMeta([isNaN(when) ? '' : fmtDay(when), ARMORY_SOURCES.includes(d.source) ? '' : d.source]));
+      const li = tint(h('li'), c);
+      li.append(mini(c, d.name), text);
+      return li;
+    }));
+  });
+
+  const SLOT_NAMES = { HEAD: 'Head', NECK: 'Neck', SHOULDER: 'Shoulders', BACK: 'Back', CHEST: 'Chest', WRIST: 'Wrists', HANDS: 'Hands',
+    WAIST: 'Waist', LEGS: 'Legs', FEET: 'Feet', FINGER_1: 'Ring', FINGER_2: 'Ring', TRINKET_1: 'Trinket', TRINKET_2: 'Trinket',
+    MAIN_HAND: 'Main hand', OFF_HAND: 'Off hand', RANGED: 'Ranged', AMMO: 'Ammo' };
+  const QUALITIES = ['poor', 'common', 'uncommon', 'rare', 'epic', 'legendary'];
+  const qClass = (q) => 'fc-q-' + (QUALITIES.includes(q) ? q : 'common');
+  function upgradeTag(u) {
+    if (u.kind === 'epic') return ['EPIC!', 'epic'];
+    if (u.kind === 'rare') return ['Blue!', 'rare'];
+    if (u.kind === 'filled') return ['Empty slot filled', u.quality];
+    if (u.kind === 'dps') return ['+' + Math.round((Number(u.dps) / Number(u.old_dps) - 1) * 100) + '% damage', u.quality];
+    if (u.kind === 'score') return ['Item level ' + u.old_ilvl + ' → ' + u.ilvl, u.quality];
+    if (u.kind === 'jump') return ['+' + (Number(u.req_level) - Number(u.old_req_level)) + ' levels', u.quality];
+    return [null, null];
+  }
+
+  dash.draw('upgrades', (el) => {
+    const g = dash.data('upgrades');
+    if (g.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    const rows = g.status === 'ok' && Array.isArray(g.data) ? g.data.map((u, i) => ({ u, i })) : [];
+    document.querySelectorAll('#upgrades-empty').forEach((p) => { p.hidden = !(g.status === 'ok' && !rows.length); });
+    if (g.status === 'error') { el.replaceChildren(h('li', 'fc-msg', "The upgrades didn't load. Reload the page to try again.")); return; }
+    const when = (u) => new Date(u.logout || u.at); // the logout that saved the change
+    rows.sort((a, b) => when(b.u) - when(a.u));
+    const chars = charMap();
+    el.replaceChildren(...rows.slice(0, FEED_LENGTH).map(({ u, i }) => {
+      const c = chars.get(u.name);
+      const cell = feedCell('upgrades', i);
+      const id = Number(u.item_id);
+      const item = cell(Number.isInteger(id) && id > 0 ? 'a' : 'span', 'item', u.item, 'fc-item ' + qClass(u.quality));
+      if (item.tagName === 'A') {
+        item.href = 'https://forever.warcraftdb.com/data/item/' + id;
+        item.target = '_blank'; item.rel = 'noopener';
+      }
+      const main = h('div', 'fc-feed-main');
+      main.append(cell('b', 'name', u.name), document.createTextNode(' equipped '), item);
+      const [label, tone] = upgradeTag(u);
+      if (label) main.append(h('span', 'fc-tag ' + qClass(tone), label));
+      const saved = when(u);
+      const text = h('div', 'fc-feed-text');
+      text.append(main, feedMeta([SLOT_NAMES[u.slot] || String(u.slot || ''), isNaN(saved) ? '' : fmtDay(saved), u.old_item ? 'replaced ' + u.old_item : '']));
+      const li = tint(h('li'), c);
+      li.append(mini(c, u.name), text);
+      return li;
+    }));
+  });
+
+  dash.draw('gear-count', (el) => {
+    const g = dash.data('gear_count');
+    if (g.status === 'loading') return;
+    el.replaceChildren(document.createTextNode(g.status === 'ok' && Number.isFinite(Number(g.data)) ? String(g.data) : '—'));
+  });
+})();
+</script>
+</main>
+<footer class="fc-foot">
+  <p>Character data and portraits come from Blizzard Entertainment's World of Warcraft API; item levels come from Wowhead.
+  This site isn't made, endorsed or supported by Blizzard Entertainment. World of Warcraft and Blizzard Entertainment are
+  trademarks or registered trademarks of Blizzard Entertainment, Inc.</p>
+  <p><a href="privacy.html">Privacy</a></p>
+</footer>
+<script>
+// Load the data files, run the calculations, then draw everything that asks for a drawing.
+(function () {
+  const FILES = ['characters', 'levels', 'gear', 'upgrades', 'status'];
+  function drawAll(only) {
+    document.querySelectorAll('[data-draw]').forEach((el) => {
+      if (el.closest('[hidden]') || (only && !only.includes(el.dataset.draw))) return;
+      const fn = draws[el.dataset.draw];
+      if (!fn) { console.error('No drawing named ' + el.dataset.draw); return; }
+      try { fn(el); } catch (e) { console.error(el.dataset.draw + ': ' + e.message); }
+    });
+  }
+  FILES.forEach((f) => { STATUS[f] = 'loading'; });
+  Promise.all(FILES.map((f) => fetch('data/' + f + '.json', { cache: 'no-cache' })
+    .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then((d) => { DATA[f] = d; STATUS[f] = 'ok'; })
+    .catch((e) => { DATA[f] = []; STATUS[f] = 'error'; console.error('data/' + f + '.json: ' + e.message); })))
+    .then(() => {
+      for (const c of Object.values(calcs)) {
+        if (!c.inputs.every((i) => STATUS[i] === 'ok')) { c.status = 'error'; continue; }
+        try { c.value = c.fn(...c.inputs.map((i) => DATA[i])); c.status = 'ok'; }
+        catch (e) { c.status = 'error'; console.error(e); }
+      }
+      onDatas.forEach((fn) => fn());
+      drawAll();
+      // The chart is drawn to the width it has, so draw it again when that width changes.
+      const chart = document.querySelector('[data-draw="levels-chart"]');
+      let width = chart ? chart.clientWidth : 0, timer;
+      addEventListener('resize', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          if (!chart || chart.clientWidth === width) return;
+          width = chart.clientWidth;
+          drawAll(['levels-chart']);
+        }, 150);
+      });
+    });
+})();
+</script>
+</body>
+</html>
