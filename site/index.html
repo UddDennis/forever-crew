@@ -144,6 +144,15 @@ window.dash = {
 .fc-feed-main { overflow-wrap: anywhere; }
 .fc-feed-main b { font-weight: var(--cds-font-weight-medium); }
 .fc-feed-meta { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fc-more { margin-top: var(--cds-gap-sm); }
+.fc-more > summary { list-style: none; cursor: pointer; width: fit-content; display: flex; align-items: center; gap: var(--cds-gap-sm); min-height: 32px; box-sizing: border-box;
+  padding: 0 var(--cds-pad-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 999px; }
+.fc-more > summary::-webkit-details-marker { display: none; }
+.fc-more > summary::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+.fc-more[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.fc-more > summary:hover { color: var(--color-fg); }
+.fc-more[open] > summary { margin-bottom: var(--cds-gap-sm); }
+.fc-more:not([open]) .fc-less, .fc-more[open] .fc-show { display: none; }
 .fc-ding { font-family: var(--font-serif); letter-spacing: .05em; color: var(--cc-ink); margin-right: 4px; }
 .fc-tag { display: inline-block; font-size: var(--cds-font-size-caption); border: 1px solid currentColor; border-radius: 999px; padding: 0 8px; margin-left: 6px; white-space: nowrap; }
 .fc-item { text-decoration: none; font-weight: var(--cds-font-weight-medium); }
@@ -220,12 +229,20 @@ window.dash = {
       <h2 class="fc-h2" id="ding-feed-h">Ding feed</h2>
       <p class="fc-note">Dates are the logout that saved the new level. The game doesn't record the moment of the ding, only that it happened during that play session.</p>
       <ol class="fc-feed dash-skeleton" data-draw="dings" data-source="dings"></ol>
+      <details class="fc-more" id="dings-more" hidden>
+        <summary><span class="fc-show" data-more-label></span><span class="fc-less">Hide earlier dings</span></summary>
+        <ol class="fc-feed"></ol>
+      </details>
       <p class="fc-msg" id="dings-empty" hidden>No dings yet. Every hour the site compares everyone's level with the hour before.</p>
     </section>
     <section id="great-upgrades" aria-labelledby="great-upgrades-h">
       <h2 class="fc-h2" id="great-upgrades-h">Great upgrades</h2>
       <p class="fc-note">Every hour the site compares everyone's gear with the hour before. A new purple or blue item, a weapon with 10% more damage per second, a big jump in item level for that slot, or a filled empty slot shows up here, dated by the logout that saved it. Shirts and tabards don't count.</p>
       <ol class="fc-feed dash-skeleton" data-draw="upgrades" data-source="upgrades"></ol>
+      <details class="fc-more" id="upgrades-more" hidden>
+        <summary><span class="fc-show" data-more-label></span><span class="fc-less">Hide earlier upgrades</span></summary>
+        <ol class="fc-feed"></ol>
+      </details>
       <p class="fc-msg" id="upgrades-empty" hidden>No great upgrades yet. Keeping an eye on <span data-draw="gear-count" data-source="gear_count"></span> equipped items.</p>
     </section>
   </div>
@@ -592,7 +609,18 @@ dash.calc('gear_count', {
     el.replaceChildren(v);
   });
 
-  const FEED_LENGTH = 20; // newest entries shown in each feed
+  const FEED_VISIBLE = 5; // newest entries shown in each feed; the rest wait behind "Show … earlier"
+  // The toggle is a <details> outside the redrawn list, so it stays open or closed across redraws.
+  function fillFeed(el, moreId, items, noun) {
+    const more = document.getElementById(moreId);
+    const rest = items.slice(FEED_VISIBLE);
+    el.replaceChildren(...items.slice(0, FEED_VISIBLE));
+    more.hidden = !rest.length;
+    const list = more.querySelector('ol');
+    list.start = FEED_VISIBLE + 1;
+    list.replaceChildren(...rest);
+    more.querySelector('[data-more-label]').textContent = 'Show ' + rest.length + ' earlier ' + noun + (rest.length === 1 ? '' : 's');
+  }
   function feedCell(source, i) {
     return (tag, field, text, cls) => {
       const e = h(tag, cls || null, text);
@@ -612,7 +640,7 @@ dash.calc('gear_count', {
     document.querySelectorAll('#dings-empty').forEach((p) => { p.hidden = !(g.status === 'ok' && !rows.length); });
     if (g.status === 'error') { el.replaceChildren(h('li', 'fc-msg', "The ding feed didn't load. Reload the page to try again.")); return; }
     const chars = charMap();
-    el.replaceChildren(...rows.slice(0, FEED_LENGTH).map((d, i) => {
+    fillFeed(el, 'dings-more', rows.map((d, i) => {
       const c = chars.get(d.name);
       const cell = feedCell('dings', i);
       const main = h('div', 'fc-feed-main');
@@ -624,7 +652,7 @@ dash.calc('gear_count', {
       const li = tint(h('li'), c);
       li.append(mini(c, d.name), text);
       return li;
-    }));
+    }), 'ding');
   });
 
   const SLOT_NAMES = { HEAD: 'Head', NECK: 'Neck', SHOULDER: 'Shoulders', BACK: 'Back', CHEST: 'Chest', WRIST: 'Wrists', HANDS: 'Hands',
@@ -652,7 +680,7 @@ dash.calc('gear_count', {
     const when = (u) => new Date(u.logout || u.at); // the logout that saved the change
     rows.sort((a, b) => when(b.u) - when(a.u));
     const chars = charMap();
-    el.replaceChildren(...rows.slice(0, FEED_LENGTH).map(({ u, i }) => {
+    fillFeed(el, 'upgrades-more', rows.map(({ u, i }) => {
       const c = chars.get(u.name);
       const cell = feedCell('upgrades', i);
       const id = Number(u.item_id);
@@ -671,7 +699,7 @@ dash.calc('gear_count', {
       const li = tint(h('li'), c);
       li.append(mini(c, u.name), text);
       return li;
-    }));
+    }), 'upgrade');
   });
 
   dash.draw('gear-count', (el) => {
