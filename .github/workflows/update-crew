@@ -1,0 +1,64 @@
+# Every hour: look the crew up on Blizzard, save what changed, and publish the page on GitHub Pages.
+name: Update Forever Crew
+
+on:
+  schedule:
+    - cron: "17 * * * *" # 17 minutes past every hour; GitHub may start scheduled runs a little late
+  workflow_dispatch: # the "Run workflow" button in the Actions tab
+  push:
+    branches: [master] # editing crew.json or any other file updates the site right away
+
+permissions:
+  contents: write # commit the updated data files
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-forever-crew
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Test the update script
+        run: python3 -I scripts/test_update.py
+
+      - name: Look up the crew on Blizzard
+        env:
+          BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
+          BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+        run: python3 -I scripts/update.py
+
+      - name: Save what changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add crew.json data site/portraits
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit --quiet -m "Update crew data"
+            git pull --rebase --quiet
+            git push --quiet
+          fi
+
+      - name: Build the site
+        run: |
+          mkdir -p _site/data
+          cp -R site/. _site/
+          cp data/characters.json data/levels.json data/gear.json data/upgrades.json _site/data/
+          printf '{"checked_at": "%s"}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > _site/data/status.json
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5
