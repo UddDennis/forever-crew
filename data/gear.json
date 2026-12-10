@@ -65,7 +65,7 @@
 {"name": "Rumpan Denstora", "slot": "LEGS", "item_id": 1310, "item": "Smith's Trousers", "quality": "uncommon", "req_level": null, "ilvl": 20, "dps": null, "two_hand": false},
 {"name": "Rumpan Denstora", "slot": "FEET", "item_id": 252425, "item": "Dark Leather Boots", "quality": "rare", "req_level": 10, "ilvl": 15, "dps": null, "two_hand": false},
 {"name": "Rumpan Denstora", "slot": "WRIST", "item_id": 7281, "item": "Light Leather Bracers", "quality": "uncommon", "req_level": 9, "ilvl": 14, "dps": null, "two_hand": false},
-{"name": "Rumpan Denstora", "slot": "HANDS", "item_id": 12522, "item": "Bingles' Flying Gloves", "quality": "uncommon", "req_level": null, "ilvl": 15, "dps": null, "two_hand": false},
+{"name": "Rumpan Denstora", "slot": "HANDS", "item_id": 1302, "item": "Black Whelp Gloves", "quality": "uncommon", "req_level": null, "ilvl": 18, "dps": null, "two_hand": false},
 {"name": "Rumpan Denstora", "slot": "FINGER_1", "item_id": 286737, "item": "Avala's Binding", "quality": "common", "req_level": null, "ilvl": 8, "dps": null, "two_hand": false},
 {"name": "Rumpan Denstora", "slot": "BACK", "item_id": 279899, "item": "Catacomb Cloak", "quality": "uncommon", "req_level": null, "ilvl": 17, "dps": null, "two_hand": false},
 {"name": "Rumpan Denstora", "slot": "MAIN_HAND", "item_id": 2073, "item": "Dwarven Hatchet of Arcane Protection", "quality": "uncommon", "req_level": 10, "ilvl": 15, "dps": 7.5, "two_hand": false},
