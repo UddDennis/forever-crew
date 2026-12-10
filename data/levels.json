@@ -50,5 +50,7 @@
 {"name": "Dr Peppah", "at": "2026-12-08T09:34:27Z", "level": 39, "source": "ClassicArmory", "logout": "2026-12-08T01:14:51Z"},
 {"name": "Rump Doktor", "at": "2026-12-09T07:18:40Z", "level": 31, "source": "ClassicArmory", "logout": "2026-12-08T21:17:53Z"},
 {"name": "Crash Bandiroot", "at": "2026-12-09T07:18:44Z", "level": 37, "source": "ClassicArmory", "logout": "2026-12-08T21:01:58Z"},
-{"name": "Dr Peppah", "at": "2026-12-09T07:18:47Z", "level": 40, "source": "ClassicArmory", "logout": "2026-12-08T21:33:42Z"}
+{"name": "Dr Peppah", "at": "2026-12-09T07:18:47Z", "level": 40, "source": "ClassicArmory", "logout": "2026-12-08T21:33:42Z"},
+{"name": "Rump Doktor", "at": "2026-12-10T01:31:03Z", "level": 31, "source": "Blizzard", "logout": "2026-12-09T21:02:11Z"},
+{"name": "Dr Peppah", "at": "2026-12-10T01:31:03Z", "level": 40, "source": "Blizzard", "logout": "2026-12-09T22:47:30Z"}
 ]
