@@ -65,7 +65,7 @@
 {"name": "Rumpan Denstora", "slot": "CHEST", "item_id": 2041, "item": "Tunic of Westfall", "quality": "rare", "req_level": null, "ilvl": 24, "dps": null, "two_hand": false},
 {"name": "Rumpan Denstora", "slot": "WAIST", "item_id": 279897, "item": "Dusty Belt", "quality": "uncommon", "req_level": null, "ilvl": 17, "dps": null, "two_hand": false},
 {"name": "Rumpan Denstora", "slot": "LEGS", "item_id": 1310, "item": "Smith's Trousers", "quality": "uncommon", "req_level": null, "ilvl": 20, "dps": null, "two_hand": false},
-{"name": "Rumpan Denstora", "slot": "FEET", "item_id": 252425, "item": "Dark Leather Boots", "quality": "rare", "req_level": 10, "ilvl": 15, "dps": null, "two_hand": false},
+{"name": "Rumpan Denstora", "slot": "FEET", "item_id": 277226, "item": "Disjointed Shoes", "quality": "uncommon", "req_level": null, "ilvl": 28, "dps": null, "two_hand": false},
 {"name": "Rumpan Denstora", "slot": "WRIST", "item_id": 270015, "item": "Bravo's Armbands", "quality": "uncommon", "req_level": null, "ilvl": 22, "dps": null, "two_hand": false},
 {"name": "Rumpan Denstora", "slot": "HANDS", "item_id": 1302, "item": "Black Whelp Gloves", "quality": "uncommon", "req_level": null, "ilvl": 18, "dps": null, "two_hand": false},
 {"name": "Rumpan Denstora", "slot": "FINGER_1", "item_id": 286737, "item": "Avala's Binding", "quality": "common", "req_level": null, "ilvl": 8, "dps": null, "two_hand": false},
@@ -89,5 +89,5 @@
 {"name": "Dr Peppah", "slot": "TRINKET_1", "item_id": 280766, "item": "Satchel of Potions", "quality": "uncommon", "req_level": null, "ilvl": 33, "dps": null, "two_hand": false},
 {"name": "Dr Peppah", "slot": "BACK", "item_id": 279884, "item": "South Seas Shroud", "quality": "uncommon", "req_level": null, "ilvl": 42, "dps": null, "two_hand": false},
 {"name": "Dr Peppah", "slot": "MAIN_HAND", "item_id": 6830, "item": "Bonebiter", "quality": "rare", "req_level": null, "ilvl": 44, "dps": 38.82, "two_hand": true},
-{"name": "Dr Peppah", "slot": "RANGED", "item_id": 287069, "item": "Yeti Skinner", "quality": "uncommon", "req_level": null, "ilvl": 34, "dps": 15.79, "two_hand": false}
+{"name": "Dr Peppah", "slot": "RANGED", "item_id": 275052, "item": "Orc Bone Bow", "quality": "uncommon", "req_level": null, "ilvl": 39, "dps": 16.61, "two_hand": false}
 ]
