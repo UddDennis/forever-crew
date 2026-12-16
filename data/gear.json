@@ -87,7 +87,7 @@
 {"name": "Dr Peppah", "slot": "FINGER_1", "item_id": 9538, "item": "Talvash's Gold Ring", "quality": "rare", "req_level": null, "ilvl": 37, "dps": null, "two_hand": false},
 {"name": "Dr Peppah", "slot": "FINGER_2", "item_id": 276899, "item": "Knucklebound Thimble", "quality": "rare", "req_level": null, "ilvl": 38, "dps": null, "two_hand": false},
 {"name": "Dr Peppah", "slot": "TRINKET_1", "item_id": 280766, "item": "Satchel of Potions", "quality": "uncommon", "req_level": null, "ilvl": 33, "dps": null, "two_hand": false},
-{"name": "Dr Peppah", "slot": "BACK", "item_id": 279884, "item": "South Seas Shroud", "quality": "uncommon", "req_level": null, "ilvl": 42, "dps": null, "two_hand": false},
+{"name": "Dr Peppah", "slot": "BACK", "item_id": 4114, "item": "Darktide Cape", "quality": "uncommon", "req_level": null, "ilvl": 42, "dps": null, "two_hand": false},
 {"name": "Dr Peppah", "slot": "MAIN_HAND", "item_id": 6830, "item": "Bonebiter", "quality": "rare", "req_level": null, "ilvl": 44, "dps": 38.82, "two_hand": true},
 {"name": "Dr Peppah", "slot": "RANGED", "item_id": 275052, "item": "Orc Bone Bow", "quality": "uncommon", "req_level": null, "ilvl": 39, "dps": 16.61, "two_hand": false},
 {"name": "Dr Peppah", "slot": "TABARD", "item_id": 275042, "item": "Farholde Keep Tabard", "quality": "common", "req_level": null, "ilvl": 20, "dps": null, "two_hand": false}
