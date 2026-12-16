@@ -299,6 +299,11 @@
 "ilvl": 41,
 "two_hand": false
 },
+"275042": {
+"dps": null,
+"ilvl": 20,
+"two_hand": false
+},
 "275052": {
 "dps": 16.61,
 "ilvl": 39,
@@ -449,6 +454,11 @@
 "ilvl": 45,
 "two_hand": false
 },
+"287013": {
+"dps": null,
+"ilvl": 46,
+"two_hand": false
+},
 "287014": {
 "dps": null,
 "ilvl": 46,
@@ -477,6 +487,11 @@
 "2980": {
 "dps": null,
 "ilvl": 15,
+"two_hand": false
+},
+"3030": {
+"dps": null,
+"ilvl": 30,
 "two_hand": false
 },
 "3158": {
@@ -747,6 +762,11 @@
 "859": {
 "dps": null,
 "ilvl": 17,
+"two_hand": false
+},
+"9410": {
+"dps": null,
+"ilvl": 46,
 "two_hand": false
 },
 "9538": {
