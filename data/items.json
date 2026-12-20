@@ -49,6 +49,11 @@
 "ilvl": 36,
 "two_hand": false
 },
+"12032": {
+"dps": null,
+"ilvl": 48,
+"two_hand": false
+},
 "12039": {
 "dps": null,
 "ilvl": 33,
@@ -67,6 +72,11 @@
 "1310": {
 "dps": null,
 "ilvl": 20,
+"two_hand": false
+},
+"13109": {
+"dps": null,
+"ilvl": 49,
 "two_hand": false
 },
 "13145": {
@@ -95,6 +105,11 @@
 "two_hand": false
 },
 "14835": {
+"dps": null,
+"ilvl": 48,
+"two_hand": false
+},
+"14907": {
 "dps": null,
 "ilvl": 48,
 "two_hand": false
