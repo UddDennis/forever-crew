@@ -84,12 +84,13 @@
 {"name": "Dr Peppah", "slot": "FEET", "item_id": 19509, "item": "Dusty Mail Boots", "quality": "rare", "req_level": 37, "ilvl": 42, "dps": null, "two_hand": false},
 {"name": "Dr Peppah", "slot": "WRIST", "item_id": 10094, "item": "Gothic Plate Vambraces of the Beast", "quality": "uncommon", "req_level": 40, "ilvl": 45, "dps": null, "two_hand": false},
 {"name": "Dr Peppah", "slot": "HANDS", "item_id": 9410, "item": "Cragfists of the Beast", "quality": "rare", "req_level": 41, "ilvl": 46, "dps": null, "two_hand": false},
-{"name": "Dr Peppah", "slot": "FINGER_1", "item_id": 9538, "item": "Talvash's Gold Ring", "quality": "rare", "req_level": null, "ilvl": 37, "dps": null, "two_hand": false},
-{"name": "Dr Peppah", "slot": "FINGER_2", "item_id": 276899, "item": "Knucklebound Thimble", "quality": "rare", "req_level": null, "ilvl": 38, "dps": null, "two_hand": false},
+{"name": "Dr Peppah", "slot": "FINGER_1", "item_id": 274642, "item": "Blood Ritual Ring", "quality": "rare", "req_level": 43, "ilvl": 48, "dps": null, "two_hand": false},
+{"name": "Dr Peppah", "slot": "FINGER_2", "item_id": 9533, "item": "Masons Fraternity Ring", "quality": "rare", "req_level": null, "ilvl": 49, "dps": null, "two_hand": false},
 {"name": "Dr Peppah", "slot": "TRINKET_1", "item_id": 280766, "item": "Satchel of Potions", "quality": "uncommon", "req_level": null, "ilvl": 33, "dps": null, "two_hand": false},
+{"name": "Dr Peppah", "slot": "TRINKET_2", "item_id": 11122, "item": "Carrot on a Stick", "quality": "uncommon", "req_level": null, "ilvl": 50, "dps": null, "two_hand": false},
 {"name": "Dr Peppah", "slot": "BACK", "item_id": 13109, "item": "Blackflame Cape", "quality": "rare", "req_level": 44, "ilvl": 49, "dps": null, "two_hand": false},
-{"name": "Dr Peppah", "slot": "MAIN_HAND", "item_id": 279852, "item": "Rock on Stick", "quality": "rare", "req_level": null, "ilvl": 47, "dps": 31.54, "two_hand": false},
+{"name": "Dr Peppah", "slot": "MAIN_HAND", "item_id": 9639, "item": "The Hand of Antu'sul", "quality": "rare", "req_level": 45, "ilvl": 50, "dps": 33.33, "two_hand": false},
 {"name": "Dr Peppah", "slot": "OFF_HAND", "item_id": 275049, "item": "Farholde Bastion", "quality": "uncommon", "req_level": null, "ilvl": 46, "dps": null, "two_hand": false},
-{"name": "Dr Peppah", "slot": "RANGED", "item_id": 275052, "item": "Orc Bone Bow", "quality": "uncommon", "req_level": null, "ilvl": 39, "dps": 16.61, "two_hand": false},
+{"name": "Dr Peppah", "slot": "RANGED", "item_id": 274643, "item": "Gutcutter Hatchet", "quality": "rare", "req_level": 43, "ilvl": 48, "dps": 29.0, "two_hand": false},
 {"name": "Dr Peppah", "slot": "TABARD", "item_id": 275042, "item": "Farholde Keep Tabard", "quality": "common", "req_level": null, "ilvl": 20, "dps": null, "two_hand": false}
 ]
