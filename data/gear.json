@@ -87,7 +87,7 @@
 {"name": "Dr Peppah", "slot": "FINGER_1", "item_id": 274642, "item": "Blood Ritual Ring", "quality": "rare", "req_level": 43, "ilvl": 48, "dps": null, "two_hand": false},
 {"name": "Dr Peppah", "slot": "FINGER_2", "item_id": 17713, "item": "Blackstone Ring", "quality": "rare", "req_level": 49, "ilvl": 54, "dps": null, "two_hand": false},
 {"name": "Dr Peppah", "slot": "TRINKET_1", "item_id": 270275, "item": "Cleansed Vilebranch Medallion", "quality": "uncommon", "req_level": null, "ilvl": 51, "dps": null, "two_hand": false},
-{"name": "Dr Peppah", "slot": "TRINKET_2", "item_id": 17774, "item": "Mark of the Chosen", "quality": "uncommon", "req_level": null, "ilvl": 48, "dps": null, "two_hand": false},
+{"name": "Dr Peppah", "slot": "TRINKET_2", "item_id": 11122, "item": "Carrot on a Stick", "quality": "uncommon", "req_level": null, "ilvl": 50, "dps": null, "two_hand": false},
 {"name": "Dr Peppah", "slot": "BACK", "item_id": 13109, "item": "Blackflame Cape", "quality": "rare", "req_level": 44, "ilvl": 49, "dps": null, "two_hand": false},
 {"name": "Dr Peppah", "slot": "MAIN_HAND", "item_id": 276732, "item": "Alcaz Willcrusher", "quality": "rare", "req_level": 47, "ilvl": 52, "dps": 45.0, "two_hand": true},
 {"name": "Dr Peppah", "slot": "RANGED", "item_id": 274643, "item": "Gutcutter Hatchet", "quality": "rare", "req_level": 43, "ilvl": 48, "dps": 29.0, "two_hand": false},
