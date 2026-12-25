@@ -129,6 +129,11 @@
 "ilvl": 15,
 "two_hand": false
 },
+"17705": {
+"dps": 35.19,
+"ilvl": 53,
+"two_hand": false
+},
 "17713": {
 "dps": null,
 "ilvl": 54,
@@ -877,6 +882,11 @@
 "9410": {
 "dps": null,
 "ilvl": 46,
+"two_hand": false
+},
+"9478": {
+"dps": 33.33,
+"ilvl": 50,
 "two_hand": false
 },
 "9533": {
