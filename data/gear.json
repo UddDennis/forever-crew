@@ -1,6 +1,6 @@
 [
 {"name": "Rump Doktor", "slot": "HEAD", "item_id": 7050, "item": "Silk Headband", "quality": "uncommon", "req_level": 27, "ilvl": 32, "dps": null, "two_hand": false},
-{"name": "Rump Doktor", "slot": "NECK", "item_id": 281321, "item": "Giantstone Medallion", "quality": "rare", "req_level": null, "ilvl": 32, "dps": null, "two_hand": false},
+{"name": "Rump Doktor", "slot": "NECK", "item_id": 7746, "item": "Explorers' League Commendation", "quality": "rare", "req_level": null, "ilvl": 40, "dps": null, "two_hand": false},
 {"name": "Rump Doktor", "slot": "SHOULDER", "item_id": 7057, "item": "Green Silken Shoulders", "quality": "uncommon", "req_level": 31, "ilvl": 36, "dps": null, "two_hand": false},
 {"name": "Rump Doktor", "slot": "SHIRT", "item_id": 6097, "item": "Acolyte's Shirt", "quality": "common", "req_level": null, "ilvl": 1, "dps": null, "two_hand": false},
 {"name": "Rump Doktor", "slot": "CHEST", "item_id": 7058, "item": "Crimson Silk Vest", "quality": "uncommon", "req_level": 32, "ilvl": 37, "dps": null, "two_hand": false},
