@@ -127,5 +127,8 @@
 {"name": "Kung Nisse", "at": "2026-12-29T01:54:08Z", "level": 42, "source": "Blizzard", "logout": "2026-12-29T01:18:33Z"},
 {"name": "Rump Doktor", "at": "2026-12-29T18:00:28Z", "level": 39, "source": "Blizzard", "logout": "2026-12-29T16:31:27Z"},
 {"name": "Kapten Korvspad", "at": "2026-12-29T18:00:28Z", "level": 33, "source": "Blizzard", "logout": "2026-12-29T13:45:46Z"},
-{"name": "Rumpan Denstora", "at": "2026-12-29T18:00:28Z", "level": 33, "source": "Blizzard", "logout": "2026-12-29T15:05:46Z"}
+{"name": "Rumpan Denstora", "at": "2026-12-29T18:00:28Z", "level": 33, "source": "Blizzard", "logout": "2026-12-29T15:05:46Z"},
+{"name": "Rump Doktor", "at": "2026-12-29T23:38:37Z", "level": 39, "source": "Blizzard", "logout": "2026-12-29T22:46:53Z"},
+{"name": "Kapten Korvspad", "at": "2026-12-29T23:38:37Z", "level": 33, "source": "Blizzard", "logout": "2026-12-29T22:36:41Z"},
+{"name": "Kung Nisse", "at": "2026-12-29T23:38:37Z", "level": 42, "source": "Blizzard", "logout": "2026-12-29T22:25:54Z"}
 ]
