@@ -42,7 +42,7 @@
 {"name": "Kung Nisse", "slot": "FINGER_1", "item_id": 282283, "item": "Malignant Root", "quality": "rare", "req_level": null, "ilvl": 32, "dps": null, "two_hand": false},
 {"name": "Kung Nisse", "slot": "FINGER_2", "item_id": 2933, "item": "Seal of Wrynn", "quality": "rare", "req_level": null, "ilvl": 31, "dps": null, "two_hand": false},
 {"name": "Kung Nisse", "slot": "TRINKET_1", "item_id": 280766, "item": "Satchel of Potions", "quality": "uncommon", "req_level": null, "ilvl": 33, "dps": null, "two_hand": false},
-{"name": "Kung Nisse", "slot": "BACK", "item_id": 7446, "item": "Sentinel Cloak of the Bear", "quality": "uncommon", "req_level": 31, "ilvl": 36, "dps": null, "two_hand": false},
+{"name": "Kung Nisse", "slot": "BACK", "item_id": 4113, "item": "Medicine Blanket", "quality": "uncommon", "req_level": null, "ilvl": 45, "dps": null, "two_hand": false},
 {"name": "Kung Nisse", "slot": "MAIN_HAND", "item_id": 6830, "item": "Bonebiter", "quality": "rare", "req_level": null, "ilvl": 44, "dps": 38.82, "two_hand": true},
 {"name": "Kung Nisse", "slot": "TABARD", "item_id": 5976, "item": "Guild Tabard", "quality": "common", "req_level": null, "ilvl": 1, "dps": null, "two_hand": false},
 {"name": "Crash Bandiroot", "slot": "HEAD", "item_id": 4048, "item": "Emblazoned Hat", "quality": "uncommon", "req_level": 26, "ilvl": 31, "dps": null, "two_hand": false},
