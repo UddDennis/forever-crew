@@ -14,7 +14,7 @@
 {"name": "Rump Doktor", "slot": "TRINKET_1", "item_id": 280766, "item": "Satchel of Potions", "quality": "uncommon", "req_level": null, "ilvl": 33, "dps": null, "two_hand": false},
 {"name": "Rump Doktor", "slot": "BACK", "item_id": 279835, "item": "Vine Pruner's Cloak", "quality": "uncommon", "req_level": null, "ilvl": 36, "dps": null, "two_hand": false},
 {"name": "Rump Doktor", "slot": "MAIN_HAND", "item_id": 15106, "item": "Staff of Dar'Orahil", "quality": "uncommon", "req_level": null, "ilvl": 40, "dps": 21.48, "two_hand": true},
-{"name": "Rump Doktor", "slot": "RANGED", "item_id": 7001, "item": "Gravestone Scepter", "quality": "rare", "req_level": null, "ilvl": 29, "dps": 29.0, "two_hand": false},
+{"name": "Rump Doktor", "slot": "RANGED", "item_id": 277256, "item": "Dudd's Second-Favorite Wand", "quality": "uncommon", "req_level": 40, "ilvl": 45, "dps": 35.67, "two_hand": false},
 {"name": "Rump Doktor", "slot": "TABARD", "item_id": 5976, "item": "Guild Tabard", "quality": "common", "req_level": null, "ilvl": 1, "dps": null, "two_hand": false},
 {"name": "Kapten Korvspad", "slot": "HEAD", "item_id": 250528, "item": "Veteran's Silvered Chain Helm", "quality": "rare", "req_level": 20, "ilvl": 25, "dps": null, "two_hand": false},
 {"name": "Kapten Korvspad", "slot": "NECK", "item_id": 273049, "item": "Archmagister's Faceted Pendant", "quality": "rare", "req_level": 30, "ilvl": 35, "dps": null, "two_hand": false},
